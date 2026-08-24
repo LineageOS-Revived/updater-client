@@ -84,7 +84,11 @@ const osPatchLevelHuman = computed(() => {
 
 const osVersionHuman = computed(() => {
   if (typeof props.os_sdk_level === 'number') {
-    return `Android ${props.os_sdk_level - 20}`
+    if (props.os_sdk_level >= 31) {
+      return `Android ${props.os_sdk_level - 20}`
+    } else {
+      return `Android ${props.os_sdk_level - 19}`
+    }
   }
   return ''
 })
